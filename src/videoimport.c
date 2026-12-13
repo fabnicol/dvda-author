@@ -211,7 +211,7 @@ void import_topmenu(char *video_vob_path, pic *img, bool MIX_TYPE, globalData *g
       img->soundtrack[0][0] = calloc(STRLEN_SEPARATOR + s + 20 + 3 + 4 + 1, sizeof(char));
       sprintf(img->soundtrack[0][0], "%s"SEPARATOR"%s%u%s", globals->settings.tempdir, "extracted_soundtrack", 0, ".wav");
 
-      const char *argsextract[] = {extract_ac3, video_vob_path, "-",  "-s", "|",
+      char *argsextract[] = {extract_ac3, video_vob_path, "-",  "-s", "|",
                                    ac3dec, "-o", "wav", "-p", img->soundtrack[0][0], NULL
                                   };
 
@@ -225,7 +225,7 @@ void import_topmenu(char *video_vob_path, pic *img, bool MIX_TYPE, globalData *g
   char imported_topmenu[strlen(globals->settings.tempdir) + 28 + 1];
   sprintf(imported_topmenu, "%s%s", globals->settings.tempdir, "/imported_topmenu_video.m2v");
 
-  const char *args[] = {mpeg2dec, "-s", "-o", "pgmpipe", quote(video_vob_path), "|",
+  char *args[] = {mpeg2dec, "-s", "-o", "pgmpipe", quote(video_vob_path), "|",
                         pgmtoy4m, "-i", "p", "-r", framerate, "|", mpeg2enc, "-f", "8", "-o", quote(imported_topmenu), NULL
                        };
   char *cml = get_full_command_line(args, globals);
