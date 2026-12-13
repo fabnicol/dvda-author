@@ -108,9 +108,9 @@ uint64_t decode(AVCodecContext *context,
       if (globals->decode && fp)
         {
           size_t unpadded_linesize = 0;
-
-          int sampleSize = av_get_bytes_per_sample(codec->sample_fmts[0]);
-
+          
+          int sampleSize = data_size;
+          
           if (sampleSize == 2)
             {
               unpadded_linesize = frame->ch_layout.nb_channels * sampleSize * frame->nb_samples;
