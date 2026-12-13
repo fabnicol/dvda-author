@@ -208,7 +208,7 @@ int launch_lplex_soundtrack(pic *img, const char *create_mode, globalData *globa
       if (globals->debugging)
         {
           foutput(INF "Launching lplex to create top menu #%d with soundtrack...\n", menu);
-          foutput(INF "with command line %s\n", get_full_command_line((const  char **) args, globals));
+          foutput(INF "with command line %s\n", get_full_command_line((char **) args, globals));
         }
 
       change_directory(globals->settings.workdir, globals);
@@ -398,12 +398,12 @@ int launch_lplex_hybridate(const pic *img,
   if (globals->debugging)
     {
       foutput("%s", INF "Launching lplex to create hybrid...\n");
-      foutput(INF "with command line %s\n", get_full_command_line((const char **) args, globals));
+      foutput(INF "with command line %s\n", get_full_command_line((char **) args, globals));
     }
 
   change_directory(globals->settings.workdir, globals);
   char *cli;
-  system(cli = conc("/home/fab/Dev/dvda-author/local/bin/lplex ", get_command_line((const char **) args, globals)));
+  system(cli = conc("/home/fab/Dev/dvda-author/local/bin/lplex ", get_command_line((char **) args, globals)));
   free(cli);
   FREE(lplex);
 
