@@ -593,15 +593,30 @@ clean_up:
 
 static int check_sample_fmt(const AVCodec *codec, enum AVSampleFormat sample_fmt)
 {
-  const enum AVSampleFormat *p = codec->sample_fmts;
+  if (!codec)
+        return 0;
 
-  while (*p != AV_SAMPLE_FMT_NONE)
-    {
-      if (*p == sample_fmt)
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 12, 100)
+
+    const enum AVSampleFormat *fmts = NULL;
+    int n = 0;
+
+    int ret = avcodec_get_supported_config(
+        NULL, codec,
+        AV_CODEC_CONFIG_SAMPLE_FORMAT,
+        0, (const void **)&fmts, &n
+    );
+
+    if (ret >= 0 && fmts && n > 0)
         return 1;
-      p++;
-    }
-  return 0;
+
+#else
+
+    if (codec->sample_fmts)
+        return (int) (codec->sample_fmts[0] != AV_SAMPLE_FMT_NONE);
+
+#endif
+return 0;
 }
 
 #if 0
